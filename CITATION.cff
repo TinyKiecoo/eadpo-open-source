@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "AnoPP-EDPO: Early Detection of False Data Injection Attacks in Industrial Sensor Networks"
+message: "If you use this repository, please cite the associated paper."
+type: software
+authors:
+  - family-names: "Li"
+    given-names: "Li"
+  - family-names: "Li"
+    given-names: "Haoyuan"
+  - family-names: "Chen"
+    given-names: "Ronghui"
+  - family-names: "Shi"
+    given-names: "Jianqin"
+  - family-names: "Song"
+    given-names: "Yaqi"
+date-released: 2026-05-25
+version: "0.1.0"

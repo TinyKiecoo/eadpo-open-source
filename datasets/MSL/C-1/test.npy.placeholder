@@ -1,0 +1,8 @@
+﻿Placeholder for datasets/MSL/C-1/test.npy
+
+The processed NumPy array is not redistributed in this public repository to avoid potential dataset-license restrictions.
+After obtaining the corresponding benchmark dataset from its official source, regenerate or place the expected file at this path:
+
+  datasets/MSL/C-1/test.npy
+
+Expected filename: test.npy

@@ -1,0 +1,33 @@
+seed = 2025
+device = "cuda"
+fit = true
+
+[data]
+signal = "SMAP"
+distribution_shift = false
+
+[detector]
+detector = "DqnDetector"
+
+[detector.hyperparameters]
+ts_module_checkpoint = 'exp/pretraining/TranAD/SMAP/checkpoint.pt'
+batch_size = 1024
+c = 0.2
+max_frames = 100
+env_batch_size = 200
+seed = 2025
+total_frames = 500000
+lr = 1e-4
+d_model = 128
+annealing_frames = 300000
+eps_end = 0.05
+buffer_size = 20000
+fit_batch_size = 1024
+
+[detector.hyperparameters.ts_module]
+module = "TranAD"
+
+[detector.hyperparameters.ts_module.hyperparameters]
+d_in = 25
+seq_len = 100
+num_layers = 3

@@ -1,0 +1,42 @@
+seed = 2025
+
+[data]
+signal = "machine-3-7"
+distribution_shift = false
+
+[model]
+module = "AnomalyPerceptionPolicy"
+
+[evaluate]
+device = "cuda"
+
+[model.hyperparameters]
+d_in = 38
+d_model = 128
+num_layers = 3
+seq_len = 100
+n_heads = 8
+dropout = 0.1
+
+[evaluate.train_transform]
+transform = "DataLoaderTransform"
+
+[evaluate.test_transform]
+transform = "DataLoaderTransform"
+
+[model.hyperparameters.activation]
+module = "torch.nn.GELU"
+
+[evaluate.train_transform.hyperparameters]
+step = 1
+seq_len = 100
+batch_size = 1024
+num_workers = 4
+shuffle = false
+
+[evaluate.test_transform.hyperparameters]
+step = 1
+seq_len = 100
+batch_size = 1024
+num_workers = 4
+shuffle = false

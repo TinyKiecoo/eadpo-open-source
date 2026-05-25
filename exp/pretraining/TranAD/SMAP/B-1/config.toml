@@ -1,0 +1,36 @@
+seed = 2025
+
+[data]
+signal = "B-1"
+distribution_shift = false
+
+[model]
+module = "TranAD"
+
+[evaluate]
+device = "cuda"
+
+[model.hyperparameters]
+d_in = 25
+seq_len = 100
+num_layers = 3
+
+[evaluate.train_transform]
+transform = "DataLoaderTransform"
+
+[evaluate.test_transform]
+transform = "DataLoaderTransform"
+
+[evaluate.train_transform.hyperparameters]
+step = 1
+seq_len = 100
+batch_size = 1024
+num_workers = 4
+shuffle = false
+
+[evaluate.test_transform.hyperparameters]
+step = 1
+seq_len = 100
+batch_size = 1024
+num_workers = 4
+shuffle = false

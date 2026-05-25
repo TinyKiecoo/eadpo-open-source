@@ -1,0 +1,29 @@
+seed = 2025
+device = "cuda"
+
+[data]
+signal = "SMAP"
+distribution_shift = false
+
+[detector]
+detector = "KSigmaDetector"
+
+[detector.hyperparameters]
+ts_module_checkpoint = 'exp/pretraining/AnomalyPerceptionPolicy/SMAP/checkpoint.pt'
+batch_size = 1024
+k = 3
+
+[detector.hyperparameters.ts_module]
+module = "AnomalyPerceptionPolicy"
+
+[detector.hyperparameters.ts_module.hyperparameters]
+d_in = 25
+d_model = 128
+num_layers = 3
+seq_len = 100
+n_heads = 8
+dropout = 0.1
+
+[detector.hyperparameters.ts_module.hyperparameters.activation]
+module = "torch.nn.GELU"
+

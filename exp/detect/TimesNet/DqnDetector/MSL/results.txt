@@ -1,0 +1,6 @@
+precision: 0.9327
+recall: 0.1105
+f1_score: 0.1976
+FAR: 0.0008
+FNR: 0.9104
+ADR: 0.1644

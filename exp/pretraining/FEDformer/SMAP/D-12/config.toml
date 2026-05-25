@@ -1,0 +1,44 @@
+seed = 2025
+
+[data]
+signal = "D-12"
+distribution_shift = false
+
+[model]
+module = "FEDformer"
+
+[evaluate]
+device = "cuda"
+
+[model.hyperparameters]
+d_in = 25
+d_model = 128
+n_heads = 8
+num_layers = 3
+seq_len = 100
+moving_avg = [ 10, 20, 30,]
+modes = 30
+dropout = 0.1
+
+[evaluate.train_transform]
+transform = "DataLoaderTransform"
+
+[evaluate.test_transform]
+transform = "DataLoaderTransform"
+
+[model.hyperparameters.activation]
+module = "torch.nn.GELU"
+
+[evaluate.train_transform.hyperparameters]
+step = 1
+seq_len = 100
+batch_size = 1024
+num_workers = 4
+shuffle = false
+
+[evaluate.test_transform.hyperparameters]
+step = 1
+seq_len = 100
+batch_size = 1024
+num_workers = 4
+shuffle = false

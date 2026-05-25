@@ -1,0 +1,28 @@
+seed = 2025
+device = "cuda"
+fit = true
+
+[data]
+signal = "SMD"
+distribution_shift = false
+
+[detector]
+detector = "SPOTDetector"
+
+[detector.hyperparameters]
+ts_module_checkpoint = 'exp/pretraining/Autoformer/SMD/checkpoint.pt'
+batch_size = 1024
+level = 0.98
+
+[detector.hyperparameters.ts_module]
+module = "Autoformer"
+
+[detector.hyperparameters.ts_module.hyperparameters]
+d_in = 38
+d_model = 128
+n_heads = 8
+num_layers = 3
+seq_len = 100
+moving_avg = 25
+dropout = 0.1
+

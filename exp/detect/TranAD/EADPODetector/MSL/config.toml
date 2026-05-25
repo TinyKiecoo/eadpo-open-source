@@ -1,0 +1,33 @@
+seed = 2025
+device = "cuda"
+fit = true
+
+[data]
+signal = "MSL"
+distribution_shift = false
+
+[detector]
+detector = "EADPODetector"
+
+[detector.hyperparameters]
+ts_module_checkpoint = 'exp/pretraining/TranAD/MSL/checkpoint.pt'
+batch_size = 256
+c = 0.2
+env_batch_size = 200
+max_frames = 100
+seed = 2025
+total_frames = 5000
+lr = 1e-4
+d_in = 55
+weight = 30
+entropy_coef = 0.01
+fit_batch_size = 256
+
+[detector.hyperparameters.ts_module]
+module = "TranAD"
+
+[detector.hyperparameters.ts_module.hyperparameters]
+d_in = 55
+seq_len = 100
+num_layers = 3
+

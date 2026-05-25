@@ -1,0 +1,36 @@
+seed = 2025
+device = "cuda"
+
+[data]
+signal = "SMD"
+distribution_shift = false
+
+[detector]
+detector = "EADPODetector"
+
+[detector.hyperparameters]
+ts_module_checkpoint = 'exp/pretraining/Autoformer/SMD/checkpoint.pt'
+batch_size = 1024
+c = 0.2
+env_batch_size = 200
+max_frames = 100
+seed = 2025
+total_frames = 500000
+lr = 1e-4
+d_in = 38
+weight = 9
+entropy_coef = 0.01
+fit_batch_size = 1024
+
+[detector.hyperparameters.ts_module]
+module = "Autoformer"
+
+[detector.hyperparameters.ts_module.hyperparameters]
+d_in = 38
+d_model = 128
+n_heads = 8
+num_layers = 3
+seq_len = 100
+moving_avg = 25
+dropout = 0.1
+

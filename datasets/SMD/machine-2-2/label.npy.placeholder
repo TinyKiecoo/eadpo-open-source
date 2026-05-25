@@ -1,0 +1,8 @@
+﻿Placeholder for datasets/SMD/machine-2-2/label.npy
+
+The processed NumPy array is not redistributed in this public repository to avoid potential dataset-license restrictions.
+After obtaining the corresponding benchmark dataset from its official source, regenerate or place the expected file at this path:
+
+  datasets/SMD/machine-2-2/label.npy
+
+Expected filename: label.npy

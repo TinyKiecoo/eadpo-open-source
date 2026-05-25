@@ -1,0 +1,28 @@
+seed = 2025
+device = "cuda"
+fit = true
+
+[data]
+signal = "SWaT"
+distribution_shift = true
+
+[detector]
+detector = "KSigmaDetector"
+
+[detector.hyperparameters]
+ts_module_checkpoint = 'exp/pretraining/TimesNet/SWaT/checkpoint.pt'
+batch_size = 1024
+k = 3
+
+[detector.hyperparameters.ts_module]
+module = "TimesNet"
+
+[detector.hyperparameters.ts_module.hyperparameters]
+d_in = 51
+d_model = 128
+d_ff = 256
+num_layers = 3
+seq_len = 100
+num_kernels = 3
+top_k = 5
+

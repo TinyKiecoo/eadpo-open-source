@@ -1,0 +1,43 @@
+seed = 2025
+
+[data]
+signal = "T-13"
+distribution_shift = false
+
+[model]
+module = "TimesNet"
+
+[evaluate]
+device = "cuda"
+
+[model.hyperparameters]
+d_in = 55
+d_model = 128
+d_ff = 256
+num_layers = 3
+seq_len = 100
+num_kernels = 3
+top_k = 5
+
+[evaluate.train_transform]
+transform = "DataLoaderTransform"
+
+[evaluate.test_transform]
+transform = "DataLoaderTransform"
+
+[model.hyperparameters.activation]
+module = "torch.nn.GELU"
+
+[evaluate.train_transform.hyperparameters]
+step = 1
+seq_len = 100
+batch_size = 1024
+num_workers = 4
+shuffle = false
+
+[evaluate.test_transform.hyperparameters]
+step = 1
+seq_len = 100
+batch_size = 1024
+num_workers = 4
+shuffle = false

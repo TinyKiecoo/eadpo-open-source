@@ -1,0 +1,24 @@
+seed = 2025
+device = "cuda"
+fit = true
+
+[data]
+signal = "SMAP"
+distribution_shift = false
+
+[detector]
+detector = "KSigmaDetector"
+
+[detector.hyperparameters]
+ts_module_checkpoint = 'exp/pretraining/TranAD/SMAP/checkpoint.pt'
+batch_size = 1024
+k = 3
+
+[detector.hyperparameters.ts_module]
+module = "TranAD"
+
+[detector.hyperparameters.ts_module.hyperparameters]
+d_in = 25
+seq_len = 100
+num_layers = 3
+

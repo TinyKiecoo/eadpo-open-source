@@ -1,0 +1,40 @@
+seed = 2025
+device = "cuda"
+fit = true
+
+[data]
+signal = "SMAP"
+distribution_shift = false
+
+[detector]
+detector = "AttentionDqnDetector"
+
+[detector.hyperparameters]
+ts_module_checkpoint = "exp/pretraining/AnomalyPerceptionPolicy/SMAP/checkpoint.pt"
+batch_size = 1024
+c = 0.2
+max_frames = 100
+env_batch_size = 200
+seed = 2025
+total_frames = 1000000
+lr = 0.0001
+d_in = 25
+d_model = 128
+annealing_frames = 800000
+eps_end = 0.1
+buffer_size = 20000
+fit_batch_size = 1024
+
+[detector.hyperparameters.ts_module]
+module = "AnomalyPerceptionPolicy"
+
+[detector.hyperparameters.ts_module.hyperparameters]
+d_in = 25
+d_model = 128
+num_layers = 3
+seq_len = 100
+n_heads = 8
+dropout = 0.1
+
+[detector.hyperparameters.ts_module.hyperparameters.activation]
+module = "torch.nn.GELU"

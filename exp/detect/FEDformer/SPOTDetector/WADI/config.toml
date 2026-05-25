@@ -1,0 +1,29 @@
+seed = 2025
+device = "cuda"
+fit = true
+
+[data]
+signal = "WADI"
+distribution_shift = true
+
+[detector]
+detector = "SPOTDetector"
+
+[detector.hyperparameters]
+ts_module_checkpoint = 'exp/pretraining/FEDformer/WADI/checkpoint.pt'
+batch_size = 1024
+level = 0.98
+
+[detector.hyperparameters.ts_module]
+module = "FEDformer"
+
+[detector.hyperparameters.ts_module.hyperparameters]
+d_in = 123
+d_model = 128
+n_heads = 8
+num_layers = 3
+seq_len = 100
+moving_avg = [ 10, 20, 30,]
+modes = 30
+dropout = 0.1
+

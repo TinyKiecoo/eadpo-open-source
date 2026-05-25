@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.venv/
+venv/
+env/
+
+# Local/editor files
+.idea/
+.vscode/
+*.log
+Thumbs.db
+
+# Generated experiment artifacts
+.cache/
+**/.cache/
+**/.ipynb_checkpoints/
+datasets/**/*.npy
+**/checkpoint.pt
+**/checkpoint.pth
+**/checkpoint.pkl
+**/train_scores.npy
+**/test_scores.npy
+**/test_targets.npy
+**/scores.npy
+**/preds.npy
+**/targets.npy
+**/pr.png
+
+# Generated reports/plots
+*.xlsx
+*.pdf
+*.png
+*.svg
+!figures/*.pdf
+!figures/*.png
+!figures/*.svg
+!exp/pretraining/**/pr.png
